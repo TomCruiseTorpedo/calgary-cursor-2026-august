@@ -347,7 +347,7 @@ function bindSheet() {
 
 function shareReceipt() {
   const text =
-    "Curb · " +
+    "Curb Your Meter · " +
     formatDuration(elapsedMs()) +
     " · " +
     money.format(cost()) +

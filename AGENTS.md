@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Curb is a mobile-first Calgary parking session UI. Zero npm dependencies.
+Curb Your Meter is a mobile-first Calgary parking session UI. Tagline: Park your enthusiasm. Zero npm dependencies.
 
 ## Routes
 

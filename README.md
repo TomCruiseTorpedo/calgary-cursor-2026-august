@@ -1,8 +1,10 @@
-# Curb
+# Curb Your Meter
+
+*Park your enthusiasm.*
 
 I park in Calgary’s Beltline. The official **MyParking** app makes me re-login at the curb, type a zone number, preload **$25**, and keep paying if I forget to tap End. Spouses cannot share a plate. Android rates it **1.9★**.
 
-**Curb** reinvented that boring parking-payment format as one phone session: you are parked, or you are not. Zone inferred. Household plates. Pay per minute. Drive away and the meter stops.
+**Curb Your Meter** reinvented that boring parking-payment format as one phone session: you are parked, or you are not. Zone inferred. Household plates. Pay per minute. Drive away and the meter stops.
 
 ![Live parking session — the meter is running](docs/screenshots/02-parked.png)
 

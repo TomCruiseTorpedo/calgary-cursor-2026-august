@@ -1,7 +1,7 @@
 {
-  "name": "Curb",
+    "name": "Curb Your Meter",
   "short_name": "Curb",
-  "description": "Calgary parking, reinvented as a living session.",
+  "description": "Park your enthusiasm. Calgary parking as a living session.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#07070a",

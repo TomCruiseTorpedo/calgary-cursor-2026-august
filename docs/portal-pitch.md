@@ -1,14 +1,14 @@
 # Portal paste
 
-Copy these into the buildathon portal. Do not commit strategy notes here — this is the public pitch.
+Copy these into the buildathon portal.
 
 ## Project name
 
-Curb
+Curb Your Meter
 
 ## Tagline (if a short field exists)
 
-Calgary parking, reinvented as a living phone session.
+Park your enthusiasm.
 
 ## Live demo URL
 
@@ -20,7 +20,7 @@ https://github.com/TomCruiseTorpedo/calgary-cursor-2026-august
 
 ## Submission description (~110 words)
 
-Calgary’s MyParking app is a 1.9-star login wall: zone codes with gloves on, a $25 wallet, and a meter that keeps charging if you forget to tap End. Curb reinvented that boring parking-payment format as one phone session. You are at the curb or you are not. The zone is inferred. Household plates just work. Apple Pay, then a living meter — live time, live CAD, a max-stay ring. Drive away and geofence stops the clock. No account. No leftover wallet.
+Calgary’s MyParking app is a 1.9-star login wall: zone codes with gloves on, a $25 wallet, and a meter that keeps charging if you forget to tap End. Curb Your Meter reinvented that boring parking-payment format as one phone session. Park your enthusiasm. You are at the curb or you are not. The zone is inferred. Household plates just work. Apple Pay, then a living meter — live time, live CAD, a max-stay ring. Drive away and geofence stops the clock. No account. No leftover wallet.
 
 Built with Cursor. Live: https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/
 
