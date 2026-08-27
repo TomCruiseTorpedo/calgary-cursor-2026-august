@@ -1,10 +1,12 @@
 # Curb
 
-Calgary parking as a **phone session**, not an account portal.
+I park in Calgary’s Beltline. The official **MyParking** app makes me re-login at the curb, type a zone number, preload **$25**, and keep paying if I forget to tap End. Spouses cannot share a plate. Android rates it **1.9★**.
 
-MyParking on Android sits at **1.9★**. People get forced to re-login at the curb, type a zone number with gloves on, preload **$25**, then forget to end the session and keep paying. Spouses cannot share a plate. The UI still feels like 2005 civic software.
+**Curb** reinvented that boring parking-payment format as one phone session: you are parked, or you are not. Zone inferred. Household plates. Pay per minute. Drive away and the meter stops.
 
-**Curb** is the opposite: you are either parked, or you are not. The zone is inferred. The meter lives on one screen. Drive away and it stops.
+![Live parking session — the meter is running](docs/screenshots/02-parked.png)
+
+*Working output: live time, live CAD, max-stay ring, geofence end.*
 
 Built with **[Cursor](https://cursor.com)** as the agentic coding harness.
 
@@ -12,50 +14,66 @@ Built with **[Cursor](https://cursor.com)** as the agentic coding harness.
 
 | Surface | URL |
 |---------|-----|
-| Production | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/ |
-| Idle (nearby zone) | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=idle |
+| **Production** | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/ |
+| Idle / at the curb | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=idle |
 | Live session | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=parked |
 | Receipt | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=ended |
 
-Open on a phone, or use the desktop phone frame.
+Repo: https://github.com/TomCruiseTorpedo/calgary-cursor-2026-august
 
 ## How it was built
 
 Built with **[Cursor](https://cursor.com)** as the agentic coding harness for the August 2026 Calgary Cursor meetup.
 
-Prompt: *Choose a boring, everyday application format and reinvent it with a dramatically more engaging visual design, user experience, or functionality.*
+Event prompt (verbatim): *Choose a boring, everyday application format and reinvent it with a dramatically more engaging visual design, user experience, or functionality.*
+
+The format is on-street parking payment. The reinvent is the **session object** — night map, Apple Pay beat, living meter — not another account portal.
 
 ## Summary for reviewers
 
 | Criterion | How this project addresses it |
 |-----------|--------------------------------|
-| **Everyday pain point** | Paying for on-street parking in Calgary — MyParking / ParkPlus / Honk |
-| **Reinvented format** | Parking is a living mobile session (map + meter), not a login/funds form |
-| **Cursor fit** | Built in-session with Cursor; demo states are seeded for judges |
-| **Working demo** | Phone UI: infer zone → Park → live ticker → End or drive away |
-| **Quality** | Seeded states, household plates, geofence end, pay-per-minute (no $25 wallet) |
+| **Everyday pain** | Calgary ParkPlus / MyParking: login wall, zone codes, $25 wallet, forget-to-end |
+| **Visual / UX reinvent** | One phone surface: inferred zone, amber meter, live island, geofence stop |
+| **Cursor fit** | Built in Cursor; seeded `?state=` routes so the loop is visible without an account |
+| **Working demo** | Live GitHub Pages URL + screenshots of idle, parked, and receipt |
+| **Completeness** | Idle → confirm pay → parked ticker → End or drive away → receipt |
 
 ## What it does
 
-1. Opens on a Calgary night map. You are already on 8 Avenue SW (Beltline).
-2. Pick your car — including a household plate the official app refuses.
-3. Tap **Park here**. No login. No zone code.
-4. The phone becomes the meter: live time, live CAD, one **End session**.
-5. **Drive away — meter stops** (geofence). Forget-to-end cannot drain the wallet.
-6. Receipt: minutes used, $0 leftover.
+1. Opens on a Calgary night map. You are on 8 Avenue SW (Beltline). Pins show rates.
+2. Pick **Civic** or **Outback** (household plates the official app refuses).
+3. Tap **Park here** — Apple Pay / Face ID, no login, no zone code.
+4. The phone *is* the meter: live duration, live CAD, 2h max ring, nudge before max.
+5. **Drive away — meter stops** (geofence) or tap **End session**.
+6. Receipt: minutes used, $0 leftover, **Find my car**, **Copy receipt**.
+
+## Screenshots
+
+Idle — inferred stall, household cars, one CTA:
+
+![Idle: You're at the curb](docs/screenshots/01-idle.png)
+
+Parked — live session (hero / working output):
+
+![Parked: live meter](docs/screenshots/02-parked.png)
+
+Receipt — meter stopped, car still on the map:
+
+![Receipt: that's all you pay](docs/screenshots/03-ended.png)
 
 ## Judge checklist
 
-1. Open `/` — phone frame, map pin, **Park here**.
-2. Tap **Park here** — screen turns amber, ticker runs.
+1. Open https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/ — phone frame, **Park here**.
+2. Tap **Park here** — Face ID confirm, then the live meter.
 3. Tap **Drive away — meter stops** — pin leaves, receipt appears.
-4. Open [`/?state=parked`](/?state=parked) and [`/?state=ended`](/?state=ended).
-5. Switch **Civic / Outback** on idle — household plates.
-6. Tap a farther pin — walk time + neighbourhood CTA, still one tap to park.
+4. Open https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=parked — ticker + ring.
+5. Open https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=ended — receipt + Find my car.
+6. On idle, tap Kensington / 17th Avenue — walk time, still one tap to park.
 
 ## Architecture
 
-Zero-dependency mobile web app (`index.html` + `curb.css` + `curb.js`). ParkPlus-shaped demo data is in `curb.js`. No install, no backend.
+Zero-dependency mobile web app: `index.html` + `curb.css` + `curb.js`. Demo zones in `curb.js`. No backend, no API keys. Apache 2.0.
 
 ## Verify locally
 
@@ -63,8 +81,4 @@ Zero-dependency mobile web app (`index.html` + `curb.css` + `curb.js`). ParkPlus
 python3 -m http.server 3000
 ```
 
-Then open [http://localhost:3000](http://localhost:3000).
-
-## License
-
-Apache License 2.0. See `LICENSE`.
+Open http://localhost:3000

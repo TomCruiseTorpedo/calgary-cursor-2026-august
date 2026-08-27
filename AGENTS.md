@@ -5,7 +5,7 @@ Curb is a mobile-first Calgary parking session UI. Zero npm dependencies.
 ## Routes
 
 - `/` or `/?state=idle` — nearby-zone screen
-- `/?state=parked` — seeded live session (~12 min elapsed)
+- `/?state=parked` — seeded live session (~48 min elapsed)
 - `/?state=ended` — seeded receipt (~47 min)
 
 ## File map
