@@ -12,9 +12,10 @@ Built with **[Cursor](https://cursor.com)** as the agentic coding harness.
 
 | Surface | URL |
 |---------|-----|
-| Idle (nearby zone) | [`/?state=idle`](/?state=idle) |
-| Live session | [`/?state=parked`](/?state=parked) |
-| Receipt | [`/?state=ended`](/?state=ended) |
+| Production | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/ |
+| Idle (nearby zone) | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=idle |
+| Live session | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=parked |
+| Receipt | https://tomcruisetorpedo.github.io/calgary-cursor-2026-august/?state=ended |
 
 Open on a phone, or use the desktop phone frame.
 
