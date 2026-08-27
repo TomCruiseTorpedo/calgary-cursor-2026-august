@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07070a" />
+    <meta
+      name="description"
+      content="Calgary parking reinvented as a living phone session."
+    />
+    <title>Curb — Calgary parking, reinvented</title>
+    <link rel="icon" href="icon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="curb.css" />
+  </head>
+  <body>
+    <div class="phone-stage">
+      <div class="phone-frame" id="frame">
+        <div class="phone-notch" aria-hidden="true"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-title" id="statusTitle">Curb</span>
+          <span class="status-icons" aria-hidden="true">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+              <rect x="0" y="7" width="3" height="5" rx="0.6" />
+              <rect x="4.5" y="5" width="3" height="7" rx="0.6" />
+              <rect x="9" y="2.5" width="3" height="9.5" rx="0.6" />
+              <rect x="13.5" y="0" width="3" height="12" rx="0.6" opacity="0.35" />
+            </svg>
+            <span class="status-battery"></span>
+          </span>
+        </div>
+        <div class="phone-body">
+          <div class="curb-root" id="root">
+            <svg
+              class="street-map"
+              id="map"
+              viewBox="0 0 390 520"
+              role="img"
+              aria-label="Calgary street map"
+            >
+              <defs>
+                <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#141821" />
+                  <stop offset="100%" stop-color="#07070a" />
+                </linearGradient>
+                <linearGradient id="bow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3d7ea6" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#1a3a52" stop-opacity="0.25" />
+                </linearGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <rect width="390" height="520" fill="url(#night)" />
+              <path
+                d="M-20 210 C 80 140, 140 120, 210 168 S 340 210, 430 150"
+                fill="none"
+                stroke="url(#bow)"
+                stroke-width="42"
+                stroke-linecap="round"
+              />
+              <path
+                d="M-20 210 C 80 140, 140 120, 210 168 S 340 210, 430 150"
+                fill="none"
+                stroke="#8ec8e8"
+                stroke-opacity="0.18"
+                stroke-width="2"
+              />
+              <g class="grid-lines" stroke="#ffffff" stroke-opacity="0.06">
+                <path
+                  d="M40 0 V520 M90 0 V520 M140 0 V520 M190 0 V520 M240 0 V520 M290 0 V520 M340 0 V520"
+                />
+                <path
+                  d="M0 60 H390 M0 120 H390 M0 180 H390 M0 250 H390 M0 320 H390 M0 390 H390 M0 460 H390"
+                />
+              </g>
+              <text class="map-label" x="24" y="48">Bow River</text>
+              <text class="map-label" x="248" y="86">Downtown</text>
+              <text class="map-label" x="28" y="128">Kensington</text>
+              <text class="map-label" x="252" y="198">East Village</text>
+              <text class="map-label" x="28" y="348">Beltline</text>
+              <text class="map-label" x="28" y="478">17th Avenue</text>
+              <g id="pins"></g>
+              <g id="youAreHere"></g>
+            </svg>
+            <div class="sheet" id="sheet"></div>
+          </div>
+        </div>
+        <div class="phone-home" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script src="curb.js"></script>
+  </body>
+</html>
