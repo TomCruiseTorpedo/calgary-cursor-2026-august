@@ -66,6 +66,55 @@ button {
   background: #000;
   border-radius: 20px;
   z-index: 5;
+  transition: opacity 200ms ease;
+}
+
+.phone-notch.is-live {
+  opacity: 0;
+}
+
+.live-island {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 7;
+  transform: translateX(-50%);
+  min-width: 172px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 20px;
+  background: #000;
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.live-island[hidden] {
+  display: none;
+}
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 8;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(244, 239, 230, 0.92);
+  color: #1a1204;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toast[hidden] {
+  display: none;
 }
 
 .status-bar {
@@ -217,10 +266,25 @@ button {
 }
 
 .headline {
-  margin: 0 0 16px;
-  font-size: 32px;
+  margin: 0 0 14px;
+  font-size: 30px;
   line-height: 1.05;
   letter-spacing: -0.04em;
+}
+
+.rate-float rect {
+  fill: rgba(7, 7, 10, 0.82);
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+.rate-float text {
+  fill: var(--paper);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+.map-pin.is-active .rate-float text {
+  fill: var(--amber);
 }
 
 .zone-card {
@@ -353,21 +417,149 @@ button {
 
 .meter {
   text-align: center;
-  padding: 8px 0 16px;
+  padding: 4px 0 12px;
+}
+
+.meter-ring {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  margin: 0 auto 8px;
+}
+
+.meter-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-fill {
+  fill: none;
+  stroke-width: 6;
+}
+
+.ring-track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.ring-fill {
+  stroke: var(--amber);
+  stroke-linecap: round;
+  stroke-dasharray: 326.7;
+  transition: stroke-dashoffset 200ms linear;
+}
+
+.meter-inner {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
 }
 
 .meter-time {
   margin: 0;
-  font-size: 44px;
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.05em;
 }
 
 .meter-cost {
-  margin: 2px 0 8px;
-  font-size: 28px;
+  margin: 0;
+  font-size: 18px;
   color: var(--amber);
   font-variant-numeric: tabular-nums;
+}
+
+.nudge {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.nudge .switch {
+  width: 36px;
+  height: 22px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+
+.nudge .switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 180ms ease;
+}
+
+.nudge.is-on {
+  border-color: rgba(245, 185, 66, 0.45);
+}
+
+.nudge.is-on .switch {
+  background: var(--amber);
+}
+
+.nudge.is-on .switch::after {
+  transform: translateX(14px);
+}
+
+.pay-card {
+  text-align: center;
+  padding: 18px 12px 8px;
+}
+
+.pay-mark {
+  margin: 0 0 8px;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.faceid {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+
+.faceid span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: blink 1s ease-in-out infinite;
+}
+
+.faceid span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.faceid span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.split .ghost-btn {
+  margin-top: 0;
 }
 
 .receipt {
@@ -402,6 +594,16 @@ button {
 .receipt li span:last-child {
   color: var(--paper);
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes pulse {

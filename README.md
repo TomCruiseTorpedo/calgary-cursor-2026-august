@@ -51,6 +51,7 @@ Prompt: *Choose a boring, everyday application format and reinvent it with a dra
 3. Tap **Drive away — meter stops** — pin leaves, receipt appears.
 4. Open [`/?state=parked`](/?state=parked) and [`/?state=ended`](/?state=ended).
 5. Switch **Civic / Outback** on idle — household plates.
+6. Tap a farther pin — walk time + neighbourhood CTA, still one tap to park.
 
 ## Architecture
 
